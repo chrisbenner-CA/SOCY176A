@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI and the Future of Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-academic: a public showcase of student research, calm and confident
+   IDEA a rack of punched time cards, one per occupation; each card is a door to a team
+   PICTURE the 12 occupation cards themselves, fanned in a grid with exposure meters, as the navigation
+   COLOUR UCSC gold ground band, deep ink, Slug blue support, coral accent for AI exposure
+   TYPE Archivo condensed 800 display + Source Sans 3 text
+   LAYOUT title across the top on gold, card rack beneath full width; phone: title, then cards in two columns */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1826);
+--ink:light-dark(#13223a,#eef1f6);
+--soft:light-dark(#4a5970,#a9b4c6);
+--gold:#fdc700;
+--goldInk:#13223a;
+--blue:light-dark(#1a5ea8,#7fb2ee);
+--coral:light-dark(#d9482b,#ff8a6e);
+--panel:light-dark(#f4f6f9,#172234);
+--line:light-dark(#d8dee8,#2a3850);
+--card:light-dark(#fffdf4,#1b273b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:78%;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px)}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 14px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+nav.top{position:sticky;top:0;z-index:5;background:var(--goldInk);color:#fff;padding:10px max(5vw,16px)}
+nav.top .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+nav.top .brand{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:19px;color:#fff;text-decoration:none;margin-right:auto}
+nav.top a.l{color:#fff;text-decoration:none;font-weight:600;padding:8px 4px;border-bottom:2px solid transparent}
+nav.top a.l[aria-current=page]{border-color:var(--gold)}
+nav.top a:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.sample{background:var(--panel);border-bottom:1px solid var(--line);font-size:14px;color:var(--soft);padding:8px max(5vw,16px)}
+.hero{background:var(--gold);color:var(--goldInk)}
+.hero .meta.teach{margin-top:4px;font-weight:400}
+.hero .meta a{color:inherit}
+.hero .meta{font-weight:600;margin-top:12px;font-size:17px}
+.hero p.lede{font-size:19px;max-width:60ch;margin-top:14px}
+.htop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.art{width:100%;height:auto;max-height:340px;display:block}
+@media(max-width:860px){.htop{grid-template-columns:minmax(0,1fr)}.art{max-height:190px;order:-1;margin-bottom:-6px}}
+.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;margin-top:28px}
+.tc{display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:0;text-decoration:none;box-shadow:0 2px 0 rgba(19,34,58,.12);transition:transform .15s}
+.tc:hover{transform:translateY(-3px)}
+.tc .strip{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:var(--goldInk);color:#fff;border-radius:5px 5px 0 0;font-size:14px;font-weight:600}
+.tc .holes{display:flex;gap:6px}
+.tc .holes i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.tc .body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tc .t{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:22px;line-height:1.08}
+.tc .m{font-size:14px;color:var(--soft)}
+.tc .row{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
+.tc .row b{white-space:nowrap}
+.meter{height:8px;background:var(--panel);border-radius:4px;position:relative;overflow:hidden}
+.meter span{position:absolute;top:0;bottom:0;background:var(--coral);border-radius:4px}
+.meter::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:16px}
+.ev div{background:var(--panel);border-radius:6px;padding:14px 16px}
+.ev b{display:block;font-family:Archivo,sans-serif;font-stretch:85%;font-size:18px;margin-bottom:4px}
+footer{background:var(--goldInk);color:#d8deea;font-size:15px}
+footer a{color:var(--gold)}
+/* team page */
+.thead{background:var(--gold);color:var(--goldInk)}
+.thead .crumb{font-weight:600;margin-bottom:12px}
+.thead .crumb a{color:var(--goldInk)}
+.thead .who{font-size:18px;margin-top:10px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:6px;font-weight:700;text-decoration:none;background:var(--goldInk);color:#fff;border:2px solid var(--goldInk)}
+.btn.alt{background:transparent;color:var(--goldInk)}
+button.btn{font:700 17px "Source Sans 3",sans-serif;cursor:pointer}
+button.btn:disabled{opacity:.6;cursor:wait}
+.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.ocard{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ocard .strip{background:var(--goldInk);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.ocard section{padding:14px 16px;border-top:1px solid var(--line)}
+.ocard section:first-of-type{border-top:0}
+.ocard h4{margin:0 0 8px;font-size:15px;color:var(--soft);font-weight:700}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px}
+.figs div b{display:block;font-family:Archivo,sans-serif;font-stretch:85%;font-size:24px;line-height:1.1;white-space:nowrap}
+.figs div span{font-size:14px;color:var(--soft)}
+.zrow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px;margin-bottom:6px}
+.zrow .v{text-align:right;font-variant-numeric:tabular-nums}
+.tasks{list-style:none;margin:0;padding:0}
+.tasks li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.tasks li:last-child{border:0}
+.tag{flex:none;font-size:13px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap;align-self:start}
+.tag.a{background:color-mix(in srgb,var(--coral) 18%,transparent);color:var(--coral)}
+.tag.g{background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--blue)}
+.tag.u{background:var(--panel);color:var(--soft)}
+.tag.e{background:color-mix(in srgb,#b8860b 22%,transparent);color:light-dark(#7a5900,#f0c75e)}
+.tag.n{background:color-mix(in srgb,#2e8b57 20%,transparent);color:light-dark(#1f6b42,#7fd6a4)}
+.clips{margin-top:14px;font-size:16px;font-weight:600}
+.clips a{color:var(--goldInk)}
+.thead .rt{font-size:19px;font-style:italic;margin-top:10px;max-width:60ch}
+.ocard .note{font-size:14px;color:var(--soft);background:var(--panel)}
+.m{font-size:14px;color:var(--soft)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:18px;border-top:1px solid var(--line)}
+.pn a{font-weight:700;text-decoration:none;padding:10px 0}
+/* compare */
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.ctl button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--goldInk);color:#fff;border-color:var(--goldInk)}
+.bars .br{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 56px;gap:12px;align-items:center;padding:5px 0;text-decoration:none;color:var(--ink)}
+.bars .br:hover .nm{text-decoration:underline}
+.bars .nm{font-size:15px;font-weight:600}
+.bars .trk{position:relative;height:18px}
+.bars .trk::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--soft)}
+.bars .trk span{position:absolute;top:2px;bottom:2px;border-radius:3px}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+.axis{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 56px;gap:12px;font-size:13px;color:var(--soft)}
+.axis div{position:relative;height:18px}
+.axis div span{position:absolute;top:0;white-space:nowrap}
+.axis div span:nth-child(1){left:0}
+.axis div span:nth-child(2){left:50%;transform:translateX(-50%)}
+.axis div span:nth-child(3){right:0}
+@media(max-width:600px){.axis div span:nth-child(1),.axis div span:nth-child(3){display:none}}
+@media(max-width:600px){.bars .br,.axis{grid-template-columns:minmax(0,130px) minmax(0,1fr) 48px}.bars .nm{font-size:14px}}
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font:13px "Source Sans 3",sans-serif;fill:var(--ink)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:700;white-space:nowrap}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:4px}
+th button:focus-visible{outline:2px solid var(--coral)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td a{font-weight:600}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+.pv{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#1b2433}
+.pv[hidden]{display:none}
+.pvbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px max(3vw,16px);background:var(--goldInk);color:#fff}
+.pvbar b{font-family:Archivo,sans-serif;font-stretch:85%;font-size:18px}
+.pvbar #pvn{font-size:14px;color:#c9d2e0}
+.pvbar .sp{flex:1}
+.pvbar button{font:700 15px "Source Sans 3",sans-serif;min-height:44px;padding:8px 16px;border-radius:6px;border:2px solid var(--gold);background:var(--gold);color:var(--goldInk);cursor:pointer}
+.pvbar #pvdl{background:transparent;color:#fff}
+.pvb{flex:1;overflow:auto;padding:18px max(3vw,12px) 40px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.pvb .pg{width:min(100%,900px);background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;color:#667}
+.pvb .pg canvas{width:100%;height:auto;display:block}
+.pvmsg{color:#fff;font-size:17px;margin-top:40px}
+@media(prefers-reduced-motion:reduce){.tc{transition:none}.tc:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="#home">AI and the Future of Work</a>
+    <a class="l" href="#home" data-v="home">About</a>
+    <a class="l" href="#teams" data-v="teams">Team projects</a>
+    <a class="l" href="#compare" data-v="compare">Compare occupations</a>
+  </div>
+</nav>
+<div class="sample" id="sampleNote">Preview: the twelve projects below are sample entries showing the layout. Titles, figures and links will be replaced with each team's final work.</div>
+<main id="app"></main>
+<div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvt">
+  <div class="pvbar"><b id="pvt"></b><span id="pvn"></span><span class="sp"></span><button type="button" id="pvdl" hidden>Download PDF</button><button type="button" id="pvx">Close</button></div>
+  <div class="pvb" id="pvb"></div>
+</div>
+<footer class="band">
+  <div class="wrap cols">
+    <div>
+      <p><b>SOCY 176A: Work and Inequality</b><br>Department of Sociology, University of California, Santa Cruz · Fall 2026</p>
+      <p>Instructor: Chris Benner · <a href="mailto:cbenner@ucsc.edu">cbenner@ucsc.edu</a></p>
+    </div>
+    <div>
+      <p>Reports and presentations appear here with each student's permission. Interviewees are anonymous and took part with signed consent.</p>
+      <p>Occupation data: <a href="https://www.onetonline.org/" target="_blank" rel="noopener">O*NET</a>; <a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noopener">American Community Survey</a> 2020–2024 (<a href="https://usa.ipums.org/usa/" target="_blank" rel="noopener">IPUMS USA</a>); AI exposure measures from <a href="https://doi.org/10.1002/smj.3286" target="_blank" rel="noopener">Felten et al.</a>, <a href="https://arxiv.org/abs/2303.10130" target="_blank" rel="noopener">Eloundou et al.</a>, <a href="https://arxiv.org/abs/2507.07935" target="_blank" rel="noopener">Microsoft</a>, <a href="https://www.anthropic.com/research/labor-market-impacts" target="_blank" rel="noopener">Anthropic</a> and the <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure" target="_blank" rel="noopener">ILO</a>.</p>
+    </div>
+  </div>
+</footer>
+<script>
+{
+/* ================================================================
+   EDIT HERE. One entry per team. Leave report or video as "" until
+   the link is ready; the button then shows as "coming soon".
+   Exposure scores are z-scores (0 = average across occupations).
+   Task tags: "Automate", "Augment" or "Unchanged".
+   ================================================================ */
+const SAMPLE = false;
+const TEAMS = [
+ {title:"Chief Executives",soc:"11-1011",census:"0010 Chief executives and legislators",members:["Beth MacDougall","Owen Magee"],
+  rtitle:"Lonely at the Top: How AI Use Is Reshaping the Role of Chief Executive",
+  summary:"Chief executives make many of the decisions about how AI gets used at work, and the two executives the team interviewed expect their own jobs to survive. What they describe instead is a top that is growing quieter, as firms hire fewer assistants, analysts and junior staff and executives turn to AI tools for analysis that advisors once supplied.\n\nThe class data add a second picture. Many people with this title run small firms, and that group is more Hispanic, more immigrant and paid far less than corporate executives. The team argues that AI use is likely to narrow the corporate route to the top, cutting a support layer made up mostly of women, while widening a small-business route that is more open but less secure. Both outcomes, they conclude, are choices rather than fate.",
+  report:"reports/chief-executives.pdf",slides:"reports/chief-executives-slides.pdf",video:"",
+  card:{employed:"1.59M",pay:"$177,700",gap:"78%",women:"30%",ba:"72%",imm:"15%",age:"51",z:{felten:1.3,eloundou:0.3,microsoft:0.0,anthropic:-0.3},ilo:"Minimal exposure",
+  tasks:[["Making decisions and solving problems","Largely unaffected"],["Building and keeping relationships","Largely unaffected"],["Financial oversight and budgeting","Expertise-leveling"],["Preparing materials for investors' own AI tools","New task"]],
+  bottom:"AI use is likely to make salaried corporate executives more capable and secure while their firms hire fewer assistants, analysts and junior staff. It may also lower the cost of running a small firm, widening a self-employed route that is more diverse but pays far less.",
+  equity:"The support layer being thinned is mostly women: executive secretaries are 93.5% women. The small-business route is more Hispanic, more immigrant and less credentialed, but it pays least of all; self-employed women earn 47% of what salaried men earn."}},
+ {title:"Archaeologists",soc:"19-3091",census:"1860 Miscellaneous social scientists (includes other social scientists)",members:["Gabrielle Hunt","August Saviotti"],
+  rtitle:"AI & Archaeology: How New Tools Impact Analysis of Historic Tools",
+  summary:"Most archaeology in the United States is cultural resource management: the surveys and reports that federal and state preservation laws require before development. Interviews with three senior people in the field found AI use uneven, shaped by the type of firm, what clients allow and state rules. Mid-level desk work such as record searches, compliance review and proposal writing is changing most. Fieldwork is still done by people, although AI trained on drone and lidar data is starting to reach it.\n\nBecause firms bill by the hour, faster work raises a hard question about who keeps the savings. The team expects adaptation rather than replacement, with the gains going to firms and institutions that can afford data infrastructure and training, and smaller organizations such as tribal heritage offices and local agencies left behind.",
+  report:"reports/archaeologists.pdf",slides:"reports/archaeologists-slides.pdf",video:"",
+  note:"This team did not submit an occupation card. Figures come from the class data for Census category 1860, which also includes other social scientists.",
+  card:{employed:"61,400",pay:"$85,900",gap:"85%",women:"52%",ba:"88%",imm:"13%",age:"40",z:{felten:0.7,eloundou:1.1,microsoft:0.4,anthropic:0.4},ilo:"Gradient 2",
+  tasks:[],
+  bottom:"No collapse in employment, but a workforce that splits between people who can work with AI tools and those without access to the training and infrastructure they need.",
+  equity:"Large for-profit firms and well-funded universities can invest in the data systems AI needs; tribal heritage offices, local agencies and independent consultants mostly cannot."}},
+ {title:"Mental Health Counselors",soc:"21-1018",census:"2004 Mental health counselors",members:["Aurelio Cardenas","Jonathan Parial"],
+  rtitle:"AI and the Changing Work of Mental Health Counselors",
+  summary:"Counseling combines paperwork with work that depends on trust, empathy and professional judgment. Drawing on interviews with a mental health counselor and a college counselor, the team finds AI used mostly for documentation, email and insurance paperwork, while therapy sessions and treatment decisions remain human.\n\nThe open questions are how counselors use these tools, what client information the tools can reach, and whether time saved improves care or simply raises what employers expect. The team also raises a wider concern: people who can afford a counselor may get AI-assisted care, while people with less money may be left with chatbots instead.",
+  report:"reports/mental-health-counselors.pdf",slides:"https://docs.google.com/presentation/d/11ruRjq1Xle-r73s-s46UZhOX-J5hrlgm010DsvyV6s8/edit?usp=sharing",video:"",
+  note:"The Anthropic measure does not cover this occupation.",
+  card:{employed:"192,100",pay:"$60,900",gap:"97%",women:"78%",ba:"90%",imm:"11%",age:"39",z:{felten:1.2,eloundou:0.0,microsoft:0.2,anthropic:null},ilo:"Not exposed",
+  tasks:[["Conducting therapy sessions","Largely unaffected"],["Connecting clients with resources","Augmented"],["Clinical documentation and records","Augmented"],["Assessing clients and planning treatment","Largely unaffected"],["Communicating with insurance companies","Augmented"]],
+  bottom:"AI will probably make counseling work easier rather than replace counselors, helping with documentation, organizing information and insurance work while the core therapeutic work stays human.",
+  equity:"People who can afford professional counseling may benefit from AI-assisted care, while those with fewer resources may come to depend on AI chatbots. Counselors' employment arrangements also shape how much say they have over AI use."}},
+ {title:"Music Directors and Composers",soc:"27-2041",census:"2751 Music directors and composers",members:["Iris Mogul","Edgar Ambriz"],
+  rtitle:"Until Cyborgs Exist: The Future of Generative AI Within the Music Industry",
+  summary:"Edgar is a music producer, and Iris's older brother is a professional saxophone player. The team interviewed a self-releasing producer and a jazz musician, and found that most people in this census category actually work for religious organizations, recording studios and performing arts groups.\n\nThe team expects record labels and streaming services to use generative AI to cut what they pay musicians, especially for commercial music made for TV, ads and online video. Sample-based producers and live performers are harder to replace, though the cost of living already makes live work hard to sustain. Live performance, they write, can't be replaced by AI, \"that is until they invent cyborgs.\"",
+  report:"reports/music-directors-composers.pdf",slides:"reports/music-directors-composers-slides.pdf",clips:[["AI horns","https://drive.google.com/file/d/1sc2Tmc3Fc4LJFrvszpyHEVzmLVK_PT-3/view"],["Human sax, clip 1","https://drive.google.com/file/d/1S12R0PCPHwO3ULdAE8p-EZSo2mzOc3zM/view"],["Human sax, clip 2","https://drive.google.com/file/d/1z_4EnKD9Lunebms9PnLdCzrgR5jFWeMj/view"],["AI-generated beat","https://www.youtube.com/watch?v=UfZZmqeWIwM"],["Human beat","https://drive.google.com/file/d/1AgvUZZcMQKUSghwC0LfF5QqXgT_eCIP9/view"]],video:"",
+  card:{employed:"51,100",pay:"$67,000",gap:"88%",women:"33%",ba:"65%",imm:"13%",age:"43",z:{felten:0.9,eloundou:0.0,microsoft:-0.2,anthropic:-0.3},ilo:"Not exposed",
+  tasks:[["Producing recordings","Augmented"],["Exploring and developing musical ideas","Largely unaffected"],["Studying scores in detail","Automated"],["Collaborating with other musicians","Largely unaffected"]],
+  bottom:"Jobs making commercial music for TV, ads and video are likely to shrink as profit-driven platforms turn to AI-generated music. Sample-based producers and live composers will be harder to replace.",
+  equity:"Streaming services and other industry owners stand to gain while musicians stand to lose, continuing a long pattern of the industry profiting from musicians' work."}},
+ {title:"School Psychologists",soc:"19-3034",census:"1822 School psychologists",members:["Mya Trujillo","Lauren Irvine"],
+  rtitle:"The Irreplaceable Human Element: Balancing Technology and School Psychology",
+  summary:"School psychologists test students, interpret results, write reports and counsel, working closely with teachers and parents. Two practicing school psychologists described using AI mainly to draft reports and score assessments, with most decisions about its use left to individuals. Because reports must hold up in legal proceedings, human judgment remains essential.\n\nThe team notes that this small profession has little say over the AI rules districts set, which mostly focus on teachers and students. AI could streamline the work, but it could also raise expectations, leaving fewer school psychologists stretched across more students.",
+  report:"reports/school-psychologists.pdf",slides:"reports/school-psychologists-slides.pdf",video:"",
+  card:{employed:"57,100",pay:"$88,200",gap:"95%",women:"84%",ba:"100%",imm:"8%",age:"41",z:{felten:1.4,eloundou:1.4,microsoft:0.6,anthropic:-0.2},ilo:"Gradient 1",
+  tasks:[["Conducting psychological tests","Largely unaffected"],["Interpreting data","Largely unaffected"],["Writing reports","Augmented"],["Conducting observations","Largely unaffected"],["Providing counseling","Augmented"]],
+  bottom:"AI will be used to write reports, but human oversight will always be needed. The number of school psychologists will stay about the same, but workloads could grow.",
+  equity:"As a small profession, school psychologists have little control over district AI decisions. Higher expectations could mean fewer people doing more work, stretched even thinner across students."}},
+ {title:"Lawyers",soc:"23-1011",census:"2100 Lawyers, judges, magistrates and other judicial workers",members:["Fin Kusik","Jose Martinez"],
+  rtitle:"Can AI Help You Make the Suits Series into Reality?",
+  summary:"Interviews and published research suggest lawyers are handing routine work such as correspondence, document review and research to AI tools. Representation, strategy and negotiation stay with lawyers, protected for now by state regulation, public trust and legal AI tools that still invent citations.\n\nSenior lawyers are likely to become more productive. Junior associates, whose work is mostly review and drafting, and legal services staff such as paralegals and clerks, are most at risk. Legal services workers are more often women and people of color than lawyers are, so cuts there could narrow a route into the profession and deepen racial and gender inequality in law.",
+  report:"reports/lawyers.pdf",slides:"reports/lawyers-slides.pdf",video:"",
+  card:{employed:"1.28M",pay:"$161,100",gap:"80%",women:"40%",ba:"98%",imm:"9%",age:"47",z:{felten:1.3,eloundou:0.9,microsoft:0.2,anthropic:0.7},ilo:"Minimal exposure",
+  tasks:[["Interpreting laws, rulings and regulations","Expertise-leveling"],["Analyzing probable case outcomes","Augmented"],["Gathering evidence","Expertise-leveling"],["Representing clients","Largely unaffected"],["Developing strategy","Largely unaffected"]],
+  bottom:"Employment of lawyers will grow and productivity will improve. Legal services jobs (clerks, paralegals, secretaries) will likely shrink, and associates face an unclear future.",
+  equity:"Legal services workers are more racially diverse and more often women than lawyers. Losing those jobs will fall hardest on them and further stratify the law."}},
+ {title:"Elementary and Middle School Teachers",soc:"25-2021, 25-2022",census:"2310 Elementary and middle school teachers",members:["Koto Munyon","Kayla Medrano"],
+  rtitle:"Teachers in Middle School and Elementary & the Role of AI",
+  summary:"Teaching young people depends on relationships, real-time explanation and helping children learn to manage their emotions. An interview with a veteran Montessori teacher points to AI helping with lesson planning, assessment and paperwork while teaching itself stays human. Her bigger concern is students' own use of AI, which can remove the struggle that learning requires, and she expects teachers to take on new work teaching digital literacy.\n\nThe team warns that well-funded schools may combine AI with strong human support while underfunded schools use it to cut costs, a new form of educational inequality. Because most teachers are women, changes in workload and pay will fall mostly on them.",
+  report:"reports/teachers.pdf",slides:"reports/teachers-slides.pdf",video:"",
+  note:"Exposure scores are for elementary school teachers. The team reported only the Felten and Anthropic measures; the Eloundou and Microsoft scores come from the class spreadsheet. Middle school teachers score higher (Felten +1.3, Anthropic +1.7).",
+  card:{employed:"3.10M",pay:"$63,000",gap:"92%",women:"80%",ba:"94%",imm:"8%",age:"43",z:{felten:0.9,eloundou:0.1,microsoft:0.3,anthropic:0.2},ilo:"Not exposed",
+  tasks:[["Planning lessons and materials","Augmented"],["Teaching and explaining concepts","Largely unaffected"],["Assessing student learning","Augmented"],["Managing the classroom and student needs","Largely unaffected"],["Feedback and individualized support","Augmented"]],
+  bottom:"Teaching will remain an important occupation, with AI increasingly used for lesson planning, administrative work and instructional support. The personalized side of teaching is hard to replace.",
+  equity:"Changes in workload and pay will mostly affect women. Better-funded schools may adopt AI tools more effectively, widening gaps between well-resourced and underfunded schools."}},
+ {title:"Childcare Workers",soc:"39-9011",census:"4600 Childcare workers",members:["Emma Grove","Angelica Melgar"],
+  rtitle:"Robots Can't Change Diapers but What Can They Do?",
+  summary:"Childcare is often called the workforce behind the workforce, yet it remains one of the most undervalued jobs in the economy, done overwhelmingly by women. Emma has worked as a babysitter for about seven years. The team interviewed the owner and director of an independent childcare center and a nanny who finds work through an online platform.\n\nNeither relies on AI for the care itself, but technology already shapes the job. For the nanny, the app works as a kind of manager that organizes her work and has sometimes paid her a week late; the director uses software to run the business. The team expects employment to hold steady and record-keeping to get easier, while screens become a growing distraction for children. The bigger issue, they argue, is pay: entry-level workers do the most demanding work for the least money.",
+  report:"reports/childcare-workers.pdf",noSlides:true,video:"",
+  card:{employed:"923,600",pay:"$29,800",gap:"86%",women:"94%",ba:"18%",imm:"23%",age:"35",z:{felten:-0.4,eloundou:0.2,microsoft:0.0,anthropic:-0.5},ilo:"Not exposed",
+  tasks:[["Keeping detailed records on each child","Automated"],["Maintaining a safe play environment","Augmented"],["Supporting children's development","Expertise-leveling"],["Organizing activities and outings","Largely unaffected"],["Spotting signs of developmental problems","Expertise-leveling"]],
+  bottom:"Employment will largely stay the same. Administrative work could get easier, but technology can distract children and make the hands-on work harder.",
+  equity:"Childcare is overlooked, undervalued and done mostly by women. Entry-level workers, who do the most demanding tasks for inadequate pay, stand to lose the most; those in higher positions have more benefits and security."}},
+ {title:"Nurse Midwives",soc:"29-1161",census:"3258 Nurse practitioners and nurse midwives",members:["Juleisie Osorio","Esther Calderon"],
+  rtitle:"",
+  summary:"Midwives provide prenatal care, attend births and support families, work both interviewees estimated is about 95 percent hands-on. Esther became interested through a guest speaker who works as a midwife, and Juleisie hopes to enter medicine. The team interviewed a hospital nurse midwife and a licensed homebirth midwife.\n\nAt the hospital, administrative automation has already cut front-office jobs, and automated scheduling can cancel appointments for patients who arrive late, a particular burden for people with unreliable transportation or language barriers. The team expects demand for midwives to grow, and asks whether time saved on charting will go to patients or simply to seeing more of them. The homebirth midwife's account of tech workers seeking homebirths hints at a divide between people who can afford high-touch care and those left with more automated systems.",
+  report:"reports/nurse-midwives.pdf",slides:"reports/nurse-midwives-slides.pdf",video:"",
+  note:"Employment and pay are BLS figures for nurse midwives. The other figures cover the Census category, which combines nurse practitioners and nurse midwives.",
+  card:{employed:"8,200",pay:"$134,000",gap:"93%",women:"89%",ba:"98%",imm:"13%",age:"42",z:{felten:0.2,eloundou:0.0,microsoft:-0.3,anthropic:-0.2},ilo:"Minimal exposure",
+  tasks:[["Medical and emergency care during labor","Largely unaffected"],["Monitoring fetal growth and heartbeat","Augmented"],["Labor and delivery planning","Largely unaffected"]],
+  bottom:"Demand for nurse midwives and homebirth midwives is likely to grow. As healthcare becomes more automated, personal homebirth care may come to be seen as a luxury.",
+  equity:"Office staff are being laid off and replaced with AI systems. Automatic cancellations for late arrivals put patients with language barriers or unreliable transportation at risk, making care harder to reach."}},
+ {title:"Police Officers",soc:"33-3051",census:"3870 Police officers",members:["Nadia Moran"],
+  rtitle:"Who Patrols, and Can AI Help? Police Officers and the Future of Work",
+  summary:"Patrol officers respond to calls and emergencies, enforce laws and write reports. Measures of what AI could do rate the job at or below average, and a patrol officer with seven years of experience described digital reporting systems that so far have added steps rather than saving time. Report writing is the clearest place AI tools could help, but reports can become evidence in court, so officers must check every draft.\n\nDecisions about these tools are made by state training boards, cities, departments and vendors, with little input from officers. Nadia argues AI is more likely to interact with existing inequalities than to create new ones. Departments that favor tech-savvy recruits may undervalue the de-escalation and judgment skills of experienced officers, and nothing about AI addresses the pay gap facing women, who are 16 percent of officers.",
+  report:"reports/police-officers.pdf",slides:"https://docs.google.com/presentation/d/1-JMET8KjG0Xg1YQ5TC8VYB9OH7rrL3zZNs4E6bkRswc/edit?usp=sharing",video:"",
+  note:"This project used BLS data rather than the class ACS extract. BLS does not publish an immigrant share for police officers. Exposure scores are from the class spreadsheet; the Anthropic measure shows above-average observed use.",
+  card:{employed:"705,000",pay:"$76,200",gap:"77%",women:"16%",ba:"42%",imm:"n/a",age:"40",z:{felten:-0.7,eloundou:-0.3,microsoft:-0.2,anthropic:0.3},ilo:"Not exposed",
+  tasks:[["Arresting suspects","Largely unaffected"],["Responding to emergencies and giving first aid","Largely unaffected"],["Writing incident reports","Augmented"],["Patrolling and enforcing traffic laws","Largely unaffected"],["Testifying in court","Largely unaffected"]],
+  bottom:"Employment should stay roughly stable, with departments hiring but understaffed. AI could speed up report writing if departments adopt and train officers on it, though digital systems have so far added work.",
+  equity:"Younger, tech-savvy officers are likely to gain, while experienced officers' people skills may be undervalued. AI is unlikely to touch the job's largest inequality: women are 16% of officers and earn 77% of what men earn."}}
+];
+const MEAS = [["avg","Average of measures"],["felten","Felten AIOE"],["eloundou","Eloundou"],["microsoft","Microsoft"],["anthropic","Anthropic"]];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+TEAMS.forEach((t,i) => { t.n = i+1; t.id = "team-" + (i+1); const z = t.card.z; const v = ["felten","eloundou","microsoft","anthropic"].map(k=>z[k]).filter(x=>x!==null&&x!==undefined); z.avg = v.length ? v.reduce((a,b)=>a+b,0)/v.length : null; t.nMeas = v.length; });
+const pct = s => parseFloat(String(s).replace(/[^0-9.\-]/g,"")) || 0;
+const fz = v => (v===null||v===undefined) ? "n/a" : (v>0?"+":"") + v.toFixed(1);
+const span = (v,max=2.5) => { if (v===null||v===undefined) return "display:none"; const w = Math.min(Math.abs(v),max)/max*50; return v>=0 ? `left:50%;width:${w}%` : `left:${50-w}%;width:${w}%`; };
+const app = document.getElementById("app");
+if (!SAMPLE) document.getElementById("sampleNote").remove();
+
+const tcard = t => `<a class="tc" href="#${t.id}">
+  <div class="strip"><span>Team ${t.n} · ${esc(t.soc)}</span><span class="holes"><i></i><i></i><i></i></span></div>
+  <div class="body"><div class="t">${esc(t.title)}</div><div class="m">${esc(t.members.join(" and "))}</div>
+  <div><div class="m" style="margin-bottom:4px">AI exposure, average z-score ${esc(fz(t.card.z.avg))}</div><div class="meter"><span style="${span(t.card.z.avg)}"></span></div></div>
+  <div class="row"><span>Median pay <b>${esc(t.card.pay)}</b></span><span>Women <b>${esc(t.card.women)}</b></span></div></div></a>`;
+
+function home(scrollTo){
+  app.innerHTML = `
+  <header class="hero band"><div class="wrap">
+  <div class="htop"><div>
+    <h1>AI and the Future of Work, One Occupation at a Time</h1>
+    <div class="meta">Student research from SOCY 176A: Work and Inequality · UC Santa Cruz · <span style="white-space:nowrap">Fall 2026</span></div>
+    <div class="meta teach">Taught by Professor Chris Benner, <a href="mailto:cbenner@ucsc.edu">cbenner@ucsc.edu</a></div>
+    <p class="lede">Each team of students studied one occupation and the people who do it. They looked at what is changing as employers and workers take up new AI capabilities, what is not changing, and why. They also asked where the work is likely headed over the next three to five years, who stands to benefit and who stands to be hurt, and what people can do to improve the outcomes. Choose a card to read a team's findings, their full report and their presentation slides.</p>
+  </div>
+    <svg class="art" viewBox="0 0 520 340" role="img" aria-label="Illustration: people connected by circuit lines to a central chip">
+      <defs>
+        <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#13223a" opacity=".16"/></pattern>
+        <g id="per"><circle cx="0" cy="-9" r="8.5"/><path d="M-15 17a15 13 0 0 1 30 0z"/></g>
+      </defs>
+      <rect width="520" height="340" fill="url(#dots)"/>
+      <g fill="none" stroke="#13223a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".6">
+        <path id="p1" d="M215 150H150Q140 150 140 140V72Q140 62 130 62H96"/>
+        <path id="p2" d="M215 185H112"/>
+        <path id="p3" d="M215 220H170Q160 220 160 230V286Q160 296 150 296H106"/>
+        <path id="p4" d="M265 245V292"/>
+        <path id="p5" d="M315 150H360Q370 150 370 140V62Q370 52 380 52H426"/>
+        <path id="p6" d="M315 185H402"/>
+        <path id="p7" d="M315 220H360Q370 220 370 230V280Q370 290 380 290H428"/>
+        <path d="M240 125V60Q240 50 250 50H300" opacity=".5"/>
+        <circle cx="300" cy="50" r="5" fill="#13223a"/>
+      </g>
+      <g>
+        <rect x="205" y="120" width="120" height="130" rx="16" fill="#13223a"/>
+        <rect x="222" y="137" width="86" height="96" rx="8" fill="none" stroke="#fdc700" stroke-width="2.5"/>
+        <g fill="#fdc700"><rect x="243" y="160" width="44" height="6" rx="3"/><rect x="243" y="176" width="32" height="6" rx="3"/><rect x="243" y="192" width="44" height="6" rx="3"/><rect x="243" y="208" width="22" height="6" rx="3"/></g>
+        <g fill="#13223a"><rect x="225" y="110" width="8" height="12" rx="2"/><rect x="249" y="110" width="8" height="12" rx="2"/><rect x="273" y="110" width="8" height="12" rx="2"/><rect x="297" y="110" width="8" height="12" rx="2"/><rect x="225" y="248" width="8" height="12" rx="2"/><rect x="297" y="248" width="8" height="12" rx="2"/></g>
+      </g>
+      <g>
+        <circle cx="70" cy="62" r="32" fill="#13223a"/><use href="#per" x="70" y="62" fill="#fdc700"/>
+        <circle cx="80" cy="185" r="32" fill="#fff"/><use href="#per" x="80" y="185" fill="#13223a"/>
+        <circle cx="80" cy="296" r="32" fill="#d9482b"/><use href="#per" x="80" y="296" fill="#fff"/>
+        <circle cx="265" cy="304" r="28" fill="#fff"/><use href="#per" x="265" y="304" fill="#13223a"/>
+        <circle cx="452" cy="52" r="32" fill="#fff"/><use href="#per" x="452" y="52" fill="#13223a"/>
+        <circle cx="434" cy="185" r="32" fill="#13223a"/><use href="#per" x="434" y="185" fill="#fdc700"/>
+        <circle cx="454" cy="290" r="32" fill="#13223a"/><use href="#per" x="454" y="290" fill="#fdc700"/>
+      </g>
+      <g class="pulse" fill="#d9482b">
+        <circle r="5"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+        <circle r="5"><animateMotion dur="2.6s" begin="-0.8s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+        <circle r="5"><animateMotion dur="3.6s" begin="-1.6s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+        <circle r="5" fill="#fff"><animateMotion dur="3s" begin="-0.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p7"/></animateMotion></circle>
+      </g>
+    </svg>
+  </div>
+    <div class="rack" id="teams">${TEAMS.map(tcard).join("")}</div>
+  </div></header>
+  <section class="band"><div class="wrap cols">
+    <div><h2>About the course</h2>
+      <p>Work shapes far more than income. It affects who we connect with, how we see ourselves, our health, and whether we feel secure or left behind. This course asks why work is so unequal and what produces those inequalities.</p>
+      <p>Some answers lie in economic structure: industry, region, ownership, policy, and the balance of power between workers and employers. Others run along lines of gender, race, age, disability and immigration status. Running through all of it is technology, and a recurring question of who controls it and who benefits.</p></div>
+    <div><h2>About the project</h2>
+      <p>Predictions about AI and jobs tend to come from the people building the technology, or from models that score occupations from a distance. These projects look at one occupation up close, combining published data with the accounts of people who do the work.</p>
+      <p>Each team wrote a report, filled in a standard one-page occupation card so the jobs can be compared side by side, and presented their findings live at the end of the quarter.</p>
+      <p><a href="#compare">Compare the occupations side by side</a></p></div>
+  </div></section>
+  <section class="band" style="background:var(--panel)"><div class="wrap">
+    <h2>Four kinds of evidence</h2>
+    <div class="ev">
+      <div><b>Tasks</b>The occupation's task profile from O*NET, the US Department of Labor's database of what workers in each job actually do.</div>
+      <div><b>AI exposure</b>Four published measures of how much of the job AI could do or is already doing, plus the International Labour Organization's index.</div>
+      <div><b>Who does the work</b>A statistical profile from the American Community Survey: pay, hours, education, gender, race and ethnicity, and immigration.</div>
+      <div><b>Workers' own accounts</b>In-depth interviews with two people in the occupation about how their work is changing. Interviewees are anonymous.</div>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap cols">
+    <div><h2>Reading an occupation card</h2>
+      <p>Exposure scores are shown as z-scores: 0 is the average across all occupations, +1 is one standard deviation above it. A high score means AI overlaps with many of the job's tasks. It does not mean the job will disappear. What happens depends on how employers, workers and others choose to use these tools: to replace some tasks, to support workers in others, or not at all.</p></div>
+    <div><h2>&nbsp;</h2>
+      <p>Each card ends with a short prediction and an equity implication: which workers are likely to gain, which are likely to lose, and why. Those judgments draw on the interviews as much as the numbers.</p>
+      <p>Figures are rounded: percentages to whole numbers and pay to the nearest hundred dollars. Pay is the median for full-time, year-round workers unless a card notes otherwise.</p></div>
+  </div></section>`;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) app.querySelectorAll(".pulse").forEach(n=>n.remove());
+  if (scrollTo) document.getElementById(scrollTo)?.scrollIntoView();
+  else window.scrollTo(0,0);
+}
+
+function team(t){
+  const c = t.card, i = t.n-1;
+  const prev = TEAMS[(i+TEAMS.length-1)%TEAMS.length], next = TEAMS[(i+1)%TEAMS.length];
+  const inClaude = !!window.claude;
+const link = (u, label, alt) => u ? (/^https?:/.test(u) || !inClaude ? `<a class="btn${alt?" alt":""}" href="${esc(u)}" target="_blank" rel="noopener">${label}</a>` : `<button type="button" class="btn${alt?" alt":""}" data-dl="${esc(u)}" data-fn="${esc("SOCY176A_" + u.split("/").pop())}" data-title="${esc(label.replace(/^Read the full report$/,"Full report"))}">${label}</button>`) : `<span class="btn${alt?" alt":""}" aria-disabled="true">${label}: coming soon</span>`;
+  const tagc = {"Automated":"a","Augmented":"g","Expertise-leveling":"e","New task":"n","Largely unaffected":"u"};
+  app.innerHTML = `
+  <header class="thead band"><div class="wrap">
+    <div class="crumb"><a href="#teams">All projects</a> · Team ${t.n}</div>
+    <h1>${esc(t.title)}</h1>
+    ${t.rtitle?`<div class="rt">${esc(t.rtitle)}</div>`:""}
+    <div class="who">${esc(t.members.join(" and "))}</div>
+    <div class="btns" id="btns">${link(t.report,t.reportLabel||"Read the full report")}${t.noSlides?"":link(t.slides,"Presentation slides",true)}</div>
+    ${t.clips?`<div class="clips">Sound examples from the presentation: ${t.clips.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(" · ")}</div>`:""}
+  </div></header>
+  <section class="band"><div class="wrap tgrid">
+    <div><h2>What we found</h2>${t.summary.split(/\n\n+/).map(p=>`<p>${esc(p)}</p>`).join("")}
+      <h3 style="margin-top:22px">Bottom line</h3><p>${esc(c.bottom)}</p>
+      <h3>Equity implication</h3><p>${esc(c.equity)}</p></div>
+    <article class="ocard" aria-label="Occupation card">
+      <div class="strip"><span>Occupation card</span><span>O*NET ${esc(t.soc)}</span></div>
+      <section><h4>Census category</h4><div>${esc(t.census)}</div></section>
+      <section><h4>Who does this work</h4><div class="figs">
+        <div><b>${esc(c.employed)}</b><span>employed</span></div><div><b>${esc(c.pay)}</b><span>median pay</span></div><div><b>${esc(c.gap)}</b><span>women's pay as share of men's</span></div>
+        <div><b>${esc(c.women)}</b><span>women</span></div><div><b>${esc(c.ba)}</b><span>bachelor's or more</span></div>
+        <div><b>${esc(c.imm)}</b><span>immigrants</span></div><div><b>${esc(c.age)}</b><span>median age</span></div></div></section>
+      <section><h4>AI exposure (z-scores)</h4>
+        ${MEAS.slice(1).map(([k,l])=>`<div class="zrow"><span>${l}</span><div class="meter"><span style="${span(c.z[k])}"></span></div><span class="v">${fz(c.z[k])}</span></div>`).join("")}
+        <div style="font-size:15px;margin-top:8px">ILO: <b>${esc(c.ilo)}</b></div></section>
+      <section><h4>Task outlook</h4>${c.tasks.length?`<ul class="tasks">${c.tasks.map(([k,g])=>`<li><span>${esc(k)}</span><span class="tag ${tagc[g]||"u"}">${esc(g)}</span></li>`).join("")}</ul>`:`<div class="m">No task outlook submitted.</div>`}</section>
+      ${t.note?`<section class="note">${esc(t.note)}</section>`:""}
+    </article>
+  </div>
+  <div class="wrap pn"><a href="#${prev.id}">← ${esc(prev.title)}</a><a href="#${next.id}">${esc(next.title)} →</a></div></section>`;
+  window.scrollTo(0,0);
+}
+
+let meas = "avg", sortK = "avg", sortDir = -1;
+const COLS = [["title","Occupation",0],["avg","AI exposure (avg z)",1],["payN","Median pay",1],["gapN","Women's pay % of men's",1],["womenN","Women",1],["baN","Bachelor's+",1],["immN","Immigrants",1],["ilo","ILO",0]];
+TEAMS.forEach(t => { t.gapN = pct(t.card.gap); t.payN = pct(t.card.pay); t.womenN = pct(t.card.women); t.baN = pct(t.card.ba); t.immN = pct(t.card.imm); t.avg = t.card.z.avg; t.ilo = t.card.ilo; t.bottom = t.card.bottom; });
+
+function compare(){
+  app.innerHTML = `
+  <header class="hero band"><div class="wrap">
+    <h1>Comparing the occupations</h1>
+    <p class="lede">Measures of what AI could do range from well above average for school psychologists, lawyers and chief executives to below average for police officers. Measures of actual use sit close to average for every occupation studied.</p>
+  </div></header>
+  <section class="band"><div class="wrap">
+    <h2>AI exposure by occupation</h2>
+    <div class="ctl" role="group" aria-label="Exposure measure">${MEAS.map(([k,l])=>`<button data-m="${k}" aria-pressed="${k===meas}">${l}</button>`).join("")}</div>
+    <div class="bars" id="bars"></div>
+    <div class="axis"><span></span><div><span>Below average</span><span>0</span><span>Above average</span></div><span></span></div>
+  </div></section>
+  <section class="band" style="background:var(--panel)"><div class="wrap">
+    <h2>Exposure and pay</h2>
+    <p>Each dot is one occupation. Pay is median annual earnings; exposure is the measure selected above. Occupations without a score on that measure are left out.</p>
+    <div class="fig" id="sc"><svg role="img" aria-label="Scatter of AI exposure against median pay"></svg></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>Occupation cards side by side</h2>
+    <p>Select a column heading to sort. An asterisk marks an average based on fewer than four measures.</p>
+    <div class="scroll"><table id="tbl"></table></div>
+  </div></section>`;
+  app.querySelectorAll(".ctl button").forEach(b => b.addEventListener("click", () => { meas = b.dataset.m; app.querySelectorAll(".ctl button").forEach(x => x.setAttribute("aria-pressed", x===b)); drawBars(); drawSc(); }));
+  drawBars(); drawTable();
+  const s = document.querySelector("#sc svg");
+  if (window._ro) window._ro.disconnect();
+  window._ro = new ResizeObserver(drawSc); window._ro.observe(s);
+  window.scrollTo(0,0);
+}
+function drawBars(){
+  const rows = [...TEAMS].sort((a,b)=>(b.card.z[meas]??-99)-(a.card.z[meas]??-99));
+  document.getElementById("bars").innerHTML = rows.map(t => { const v=t.card.z[meas]; return `<a class="br" href="#${t.id}"><span class="nm">${esc(t.title)}</span><span class="trk"><span style="${span(v)};background:${v>=0?"var(--coral)":"var(--blue)"}"></span></span><span class="v">${fz(v)}</span></a>`; }).join("");
+}
+function drawSc(){
+  const s = document.querySelector("#sc svg"); if (!s) return;
+  const W = s.clientWidth, H = s.clientHeight, narrow = W < 520;
+  const m = {l:56,r:narrow?16:30,t:20,b:44};
+  const x0=-1, x1=2.5; const xs = v => m.l + (v-x0)/(x1-x0)*(W-m.l-m.r);
+  const maxP = Math.ceil(Math.max(...TEAMS.map(t=>t.payN))/40000)*40000, ys = v => H-m.b - v/maxP*(H-m.t-m.b);
+  let g = "";
+  for (let p=0;p<=maxP;p+=40000) g += `<line x1="${m.l}" x2="${W-m.r}" y1="${ys(p)}" y2="${ys(p)}" stroke="var(--line)"/><text x="${m.l-8}" y="${ys(p)+4}" text-anchor="end">$${p/1000}k</text>`;
+  for (let z=-1;z<=2;z+=narrow?2:1) g += `<text x="${xs(z)}" y="${H-m.b+20}" text-anchor="middle">${z>0?"+":""}${z}</text>`;
+  g += `<line x1="${xs(0)}" x2="${xs(0)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--soft)" stroke-dasharray="3 4"/>`;
+  g += `<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle">AI exposure (z-score)</text>`;
+  const pts = TEAMS.filter(t => t.card.z[meas]!==null && t.card.z[meas]!==undefined).map(t => ({t, x:xs(t.card.z[meas]), y:ys(t.payN)}));
+  const boxes = pts.map(p => ({x:p.x-8,y:p.y-8,w:16,h:16}));
+  const hit = (r) => r.x < m.l || r.x+r.w > W-2 || r.y < 2 || r.y+r.h > H-m.b || boxes.some(q => r.x < q.x+q.w && r.x+r.w > q.x && r.y < q.y+q.h && r.y+r.h > q.y);
+  pts.sort((a,b)=>a.y-b.y).forEach(p => {
+    g += `<a href="#${p.t.id}"><circle cx="${p.x}" cy="${p.y}" r="7" fill="var(--coral)" stroke="var(--bg)" stroke-width="2"><title>${esc(p.t.title)}</title></circle></a>`;
+    if (narrow) return;
+    const lab = p.t.title.length>30 ? p.t.title.slice(0,28)+"…" : p.t.title, w = lab.length*6.6+4, h = 16;
+    const opts = [[11,-8,"start"],[-11-w,-8,"end"],[-w/2,-26,"middle"],[-w/2,10,"middle"],[11,-26,"start"],[11,10,"start"],[-11-w,-26,"end"],[-11-w,10,"end"],[-w/2,-44,"middle"],[-w/2,28,"middle"],[-11-w,-44,"end"],[11,-44,"start"],[-11-w,28,"end"],[11,28,"start"],[-w/2,-62,"middle"],[-w/2,46,"middle"]];
+    for (const [dx,dy,anc] of opts) {
+      const r = {x:p.x+dx, y:p.y+dy, w, h};
+      if (hit(r)) continue;
+      boxes.push(r);
+      const tx = anc==="start" ? r.x : anc==="end" ? r.x+w : r.x+w/2;
+      if (Math.abs(dy)>20) g += `<line x1="${p.x}" y1="${p.y+(dy<0?-7:7)}" x2="${tx}" y2="${dy<0?r.y+h:r.y}" stroke="var(--soft)" stroke-width="1"/>`;
+      g += `<text x="${tx}" y="${r.y+12}" text-anchor="${anc}">${esc(lab)}</text>`;
+      break;
+    }
+  });
+  s.innerHTML = g;
+}
+function drawTable(){
+  const rows = [...TEAMS].sort((a,b)=>{ const x=a[sortK], y=b[sortK]; return (typeof x==="number" ? x-y : String(x).localeCompare(String(y))) * sortDir; });
+  const th = COLS.map(([k,l])=>`<th scope="col"><button data-k="${k}">${l}${sortK===k?(sortDir<0?" ↓":" ↑"):""}</button></th>`).join("");
+  const tr = rows.map(t=>`<tr><td><a href="#${t.id}">${esc(t.title)}</a></td><td class="n">${fz(t.avg)}${t.nMeas<4?"*":""}</td><td class="n">${esc(t.card.pay)}</td><td class="n">${esc(t.card.gap)}</td><td class="n">${esc(t.card.women)}</td><td class="n">${esc(t.card.ba)}</td><td class="n">${esc(t.card.imm)}</td><td style="white-space:nowrap">${esc(t.ilo)}</td></tr>`).join("");
+  const tb = document.getElementById("tbl");
+  tb.innerHTML = `<thead><tr>${th}</tr></thead><tbody>${tr}</tbody>`;
+  tb.querySelectorAll("th button").forEach(b => b.addEventListener("click", () => { const k=b.dataset.k; if (sortK===k) sortDir*=-1; else { sortK=k; sortDir = typeof TEAMS[0][k]==="number" ? -1 : 1; } drawTable(); }));
+}
+
+function route(){
+  const h = location.hash.slice(1) || "home";
+  const t = TEAMS.find(x => x.id === h);
+  let v = "home";
+  if (t) { team(t); v = "teams"; }
+  else if (h === "compare") { compare(); v = "compare"; }
+  else if (h === "teams") { home("teams"); v = "teams"; }
+  else home();
+  document.querySelectorAll("nav.top a.l").forEach(a => { if (a.dataset.v===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  document.title = t ? t.title + " · AI and the Future of Work" : h==="compare" ? "Compare occupations · AI and the Future of Work" : "AI and the Future of Work";
+}
+let dl = null;
+try { window.claude?.use?.("downloads")?.then(d => { dl = d; }).catch(() => {}); } catch (e) {}
+let pdfLib = null;
+const loadLib = () => pdfLib || (pdfLib = new Promise((res, rej) => {
+  const sc = document.createElement("script"); sc.src = "pdf.min.js";
+  sc.onload = () => { try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "pdf.worker.min.js"; res(window.pdfjsLib); } catch (e) { rej(e); } };
+  sc.onerror = rej; document.head.appendChild(sc);
+}));
+const pv = document.getElementById("pv"), pvb = document.getElementById("pvb"), pvt = document.getElementById("pvt"), pvn = document.getElementById("pvn"), pvdl = document.getElementById("pvdl");
+let pvDoc = null, pvObs = null, pvFile = null, pvBlob = null, lastFocus = null;
+function closeViewer(){
+  pv.hidden = true; document.body.style.overflow = "";
+  if (pvObs) { pvObs.disconnect(); pvObs = null; }
+  if (pvDoc) { pvDoc.destroy(); pvDoc = null; }
+  pvb.innerHTML = ""; pvBlob = null;
+  if (lastFocus) lastFocus.focus();
+}
+async function openViewer(path, title, fn){
+  lastFocus = document.activeElement;
+  pvt.textContent = title; pvn.textContent = ""; pvFile = fn; pvBlob = null;
+  pvdl.hidden = !dl; pvdl.textContent = "Download PDF";
+  pvb.innerHTML = '<p class="pvmsg">Loading…</p>';
+  pv.hidden = false; document.body.style.overflow = "hidden"; document.getElementById("pvx").focus();
+  const msg = t => { const m = pvb.querySelector(".pvmsg"); if (m) m.textContent = t; };
+  try {
+    const [lib, r] = await Promise.all([loadLib(), fetch(path)]);
+    if (!r.ok) throw new Error("fetch");
+    const total = +r.headers.get("Content-Length") || 0, reader = r.body.getReader(), parts = []; let got = 0;
+    for (;;) { const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length;
+      msg(`Loading… ${(got/1048576).toFixed(1)} MB${total ? " of " + (total/1048576).toFixed(1) + " MB" : ""}`); }
+    if (pv.hidden) return;
+    pvBlob = new Blob(parts, {type: "application/pdf"});
+    const data = new Uint8Array(await pvBlob.arrayBuffer());
+    pvDoc = await lib.getDocument({data}).promise;
+    const n = pvDoc.numPages; pvn.textContent = n + (n === 1 ? " page" : " pages");
+    const first = (await pvDoc.getPage(1)).getViewport({scale: 1});
+    pvb.innerHTML = Array.from({length: n}, (_, k) => `<div class="pg" data-p="${k+1}" style="aspect-ratio:${first.width}/${first.height}"><span>Page ${k+1}</span></div>`).join("");
+    const doc = pvDoc;
+    pvObs = new IntersectionObserver(es => es.forEach(async e => {
+      if (!e.isIntersecting || e.target.dataset.done) return;
+      e.target.dataset.done = 1; pvObs && pvObs.unobserve(e.target);
+      try {
+        const page = await doc.getPage(+e.target.dataset.p);
+        const v1 = page.getViewport({scale: 1}); e.target.style.aspectRatio = v1.width + "/" + v1.height;
+        const scale = Math.min(3, (e.target.clientWidth * (window.devicePixelRatio || 1)) / v1.width);
+        const vp = page.getViewport({scale}); const c = document.createElement("canvas");
+        c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+        c.setAttribute("aria-label", "Page " + e.target.dataset.p);
+        await page.render({canvasContext: c.getContext("2d"), viewport: vp}).promise;
+        e.target.innerHTML = ""; e.target.appendChild(c);
+      } catch (err) { e.target.querySelector("span").textContent = "This page couldn't be shown."; }
+    }), {root: pvb, rootMargin: "800px 0px"});
+    pvb.querySelectorAll(".pg").forEach(d => pvObs.observe(d));
+  } catch (err) { pvb.innerHTML = '<p class="pvmsg">Sorry, this document couldn\'t be opened here.</p>'; }
+}
+document.getElementById("pvx").addEventListener("click", closeViewer);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !pv.hidden) closeViewer(); });
+pvdl.addEventListener("click", async () => {
+  if (!dl || !pvBlob) return;
+  try { await dl.save({filename: pvFile, data: pvBlob}); pvdl.textContent = "Saved"; }
+  catch (e) { pvdl.textContent = e && e.code === "declined" ? "Download PDF" : "Couldn't download"; }
+});
+app.addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-dl]"); if (!b) return;
+  const t = document.querySelector(".thead h1");
+  openViewer(b.dataset.dl, (t ? t.textContent + ": " : "") + (b.dataset.title || "Document"), b.dataset.fn);
+});
+window.addEventListener("hashchange", route);
+route();
+}
+</script>
+</body>
+</html>
