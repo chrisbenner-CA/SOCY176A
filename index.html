@@ -166,7 +166,6 @@ td a{font-weight:600}
     <a class="l" href="#compare" data-v="compare">Compare occupations</a>
   </div>
 </nav>
-<div class="sample" id="sampleNote">Preview: the twelve projects below are sample entries showing the layout. Titles, figures and links will be replaced with each team's final work.</div>
 <main id="app"></main>
 <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvt">
   <div class="pvbar"><b id="pvt"></b><span id="pvn"></span><span class="sp"></span><button type="button" id="pvdl" hidden>Download PDF</button><button type="button" id="pvx">Close</button></div>
@@ -287,7 +286,7 @@ const pct = s => parseFloat(String(s).replace(/[^0-9.\-]/g,"")) || 0;
 const fz = v => (v===null||v===undefined) ? "n/a" : (v>0?"+":"") + v.toFixed(1);
 const span = (v,max=2.5) => { if (v===null||v===undefined) return "display:none"; const w = Math.min(Math.abs(v),max)/max*50; return v>=0 ? `left:50%;width:${w}%` : `left:${50-w}%;width:${w}%`; };
 const app = document.getElementById("app");
-if (!SAMPLE) document.getElementById("sampleNote").remove();
+
 
 const tcard = t => `<a class="tc" href="#${t.id}">
   <div class="strip"><span>Team ${t.n} · ${esc(t.soc)}</span><span class="holes"><i></i><i></i><i></i></span></div>
